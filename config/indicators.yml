@@ -1,9 +1,9 @@
-# 牛市熊市觀察儀表板：權重、錨點、門檻設定（對應 spec.md v0.3）
+# 牛市熊市觀察儀表板：權重、錨點、門檻設定（對應 spec.md v0.4）
 # 所有數值皆為「初始研究設定」，不宣稱最佳，需以歷史資料校準。
 # 錨點格式：[原始值, 分數]；程式會依原始值排序後線性內插，超出範圍取端點值。
 # 單位說明：百分比類指標以「百分點數字」表示（例如 20 代表 20%）；利率變化單位為 bp。
 
-version: "0.3"
+version: "0.4"
 
 # 資料有效期限（自觀測日期起算，單位：天）。對應 spec 第 6 節。
 freshness_days:
@@ -176,9 +176,9 @@ flags:
       stress_score_min: 60
       vix_min: 35               # VIX > 35（2026-11 回測後由 30 調為 35，見 backtest 報告）
       hy_oas_week_change_min_pp: 0.5
-  turning_point:
+  turning_point:                # 對外名稱：「復原確認」（事後確認，不是預警）
     lookback_trading_days: 60
-    precondition_stress_min: 60
+    precondition_stress_min: 80   # 前提：近 60 日內 B 曾 >=80（2026-11 回測後由 60 調為 80，見 backtest 報告）
     required_conditions: 3
     fed_balance_sheet_weeks: 4
     emergency_cut_bp: 50
