@@ -153,12 +153,12 @@ def sensitivity(internals_by_ep: dict[str, list[dict[str, Any]]]) -> dict[str, A
 
 # (名稱, 前提：近 60 日 B 的最高分門檻, 是否必須含「壓力區塊回落」, 需成立的條件數, 需連續成立的天數)
 TP_VARIANTS = [
-    ("現行：前提 B≥60，4 項中 3 項", 60, False, 3, 1),
-    ("前提改 B≥80", 80, False, 3, 1),
-    ("必須含「壓力區塊回落」", 60, True, 3, 1),
-    ("4 項全部成立", 60, False, 4, 1),
-    ("連續 5 天成立", 60, False, 3, 5),
-    ("前提 B≥80＋必含壓力區塊回落＋連續 5 天", 80, True, 3, 5),
+    ("現行：前提 B≥80，4 項中 3 項", 80, False, 3, 1),
+    ("舊規則：前提 B≥60，4 項中 3 項", 60, False, 3, 1),
+    ("必須含「壓力區塊回落」（前提 B≥60）", 60, True, 3, 1),
+    ("前提 B≥80＋必含壓力區塊回落", 80, True, 3, 1),
+    ("4 項全部成立（前提 B≥60）", 60, False, 4, 1),
+    ("連續 5 天成立（前提 B≥60）", 60, False, 3, 5),
 ]
 
 
@@ -407,7 +407,7 @@ def render_report(results: list[dict[str, Any]], generated: str, sens: Optional[
             L.append("- 股金同跌紅色的成因（天數）：" + "、".join(f"{k} {v}" for k, v in r["red_reasons"].items()))
         if r.get("cond_rate_evaluated"):
             L.append("")
-            L.append("**轉折確認的四項條件**（只統計「已評估」的日子，即近 60 日內 B 曾 ≥60）\n")
+            L.append("**轉折確認的四項條件**（只統計「已評估」的日子，即近 60 日內 B 曾 ≥80）\n")
             L.append("| 條件 | 已評估日子中成立比例 | 轉折確認成立日中成立比例 |")
             L.append("|---|---|---|")
             for k, name in enumerate(COND_NAMES):
