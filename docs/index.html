@@ -52,8 +52,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-top:1px so
 <tr><th>A 環境</th><th>B 壓力</th><th>解讀</th></tr>
 <tr><td>偏多</td><td>低</td><td>一般牛市狀態</td></tr>
 <tr><td>偏多</td><td>升高</td><td>背離，值得留意</td></tr>
-<tr><td>偏空</td><td>高</td><td>危機中，觀察「轉折確認」</td></tr>
-<tr><td>偏空</td><td>回落</td><td>可能接近轉折</td></tr>
+<tr><td>偏空</td><td>高</td><td>危機中，觀察「復原確認」</td></tr>
+<tr><td>偏空</td><td>回落</td><td>壓力在緩解，等待「復原確認」</td></tr>
 </table>
 <p class="note">這是個人觀察工具，不構成投資建議。分數與門檻都是初始設定，尚未經歷史回測校準。</p>
 </section>
@@ -117,8 +117,9 @@ function renderFlags(f){
   const el=document.getElementById('flags');el.replaceChildren();el.appendChild($('h2','','警示旗標'));
   const g=f.gold_equity_drop,t=f.turning_point;
   const gm={none:['無警示','green'],yellow:['黃色：股票與黃金同步下跌，但信用與恐慌指標尚未惡化，待確認'+(g.confirmation_unknown?'（確認資料不足）':''),'yellow'],red:['紅色：股票與黃金同步下跌，且壓力指標惡化','red'],unknown:['資料不足','yellow']}[g.state]||['資料不足','yellow'];
-  const tm={not_evaluated:['近期沒有出現高壓力，無危機可轉折','green'],met:['危機可能出現轉折（4 項條件成立 '+t.met_count+' 項）','yellow_green'],not_met:['尚未確認轉折（4 項條件成立 '+t.met_count+' 項，需 3 項）','orange'],insufficient:['資料不足','yellow']}[t.state]||['資料不足','yellow'];
-  [['股金同跌',gm],['轉折確認',tm]].forEach(([n,[txt,c]])=>{const d=$('div','flag');d.appendChild($('b','',n));const s=$('span','',txt);const dot=$('span','chip','●');dot.style.setProperty('--c',PAL[c]);d.appendChild(dot);d.appendChild(s);el.appendChild(d)})}
+  const tm={not_evaluated:['近期沒有出現危機級壓力（B 分數 ≥80），無需評估','green'],met:['危機可能已進入復原（4 項條件成立 '+t.met_count+' 項）','yellow_green'],not_met:['尚未確認復原（4 項條件成立 '+t.met_count+' 項，需 3 項）','orange'],insufficient:['資料不足','yellow']}[t.state]||['資料不足','yellow'];
+  [['股金同跌',gm],['復原確認',tm]].forEach(([n,[txt,c]])=>{const d=$('div','flag');d.appendChild($('b','',n));const s=$('span','',txt);const dot=$('span','chip','●');dot.style.setProperty('--c',PAL[c]);d.appendChild(dot);d.appendChild(s);el.appendChild(d)});
+  el.appendChild($('p','note','「復原確認」是事後確認，不是預警：它要求近期低點已經過去約 20 個交易日，所以最早在低點後約 4 週才會成立。歷史回測中，2020 年約在低點後 29 天成立，2008 年約在 86 天後。'))}
 function fmtTW(iso){const d=new Date(iso);return d.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
 function renderMeta(d){
   document.getElementById('updated').textContent='資料更新時間（台灣時間）：'+fmtTW(d.generated_at);
