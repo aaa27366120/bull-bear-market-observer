@@ -141,13 +141,13 @@ class DiagnosticsTests(unittest.TestCase):
         spx, gold, vix = S["spx"].copy(), S["gold"].copy(), S["vix"].copy()
         spx.iloc[-1] = spx.iloc[-11] * 0.94
         gold.iloc[-1] = gold.iloc[-11] * 0.96
-        vix.iloc[-2] = 35.0  # 公布落後 1 天，倒數第二筆在最後一個交易日才看得到
+        vix.iloc[-2] = 40.0  # 公布落後 1 天，倒數第二筆在最後一個交易日才看得到
         S.update({"spx": spx, "gold": gold, "vix": vix})
         L = bt.apply_publication_lag(S)
         d = dates(L)
         rows, its = bt.run_episode_detailed(L, CFG, d[-1], d[-1])
         self.assertEqual(rows[0]["gold_equity"], "red")
-        self.assertEqual(rows[0]["red_reason"], "VIX>30")
+        self.assertEqual(rows[0]["red_reason"], "VIX>35")
         self.assertTrue(its[0]["triggered"])
 
     def test_csv_rows_contain_no_raw_values(self):
@@ -177,8 +177,8 @@ class SensitivityTests(unittest.TestCase):
     def test_table_counts(self):
         its = [self.it(True, 40, 35), self.it(True, 70, 20), self.it(True, 40, 25), self.it(False, 90, 50)]
         t = bt.sensitivity({"e": its})["table"]
-        self.assertEqual(t["基準：B≥60 或 VIX>30"]["e"], (2, 1))
-        self.assertEqual(t["B≥60 或 VIX>35"]["e"], (1, 2))
+        self.assertEqual(t["舊規則：B≥60 或 VIX>30"]["e"], (2, 1))
+        self.assertEqual(t["現行：B≥60 或 VIX>35"]["e"], (1, 2))
         self.assertEqual(t["B≥60 或 VIX>40"]["e"], (1, 2))
         self.assertEqual(t["只看 B≥60（不用 VIX）"]["e"], (1, 2))
 
@@ -190,6 +190,82 @@ class SensitivityTests(unittest.TestCase):
         res = [bt.summarize(rows, ep, S["spx"], its)]
         text = bt.render_report(res, "測試", bt.sensitivity({"x": its}))
         for h in ("## 敏感度：股金同跌的紅色條件", "轉折確認的四項條件", "轉折確認成立區間", "B 正常／僅供參考"):
+            self.assertIn(h, text)
+        self.assertNotIn("nan", text.lower())
+
+
+class TurningVariantTests(unittest.TestCase):
+    def it(self, hist_max, conds):
+        return {"triggered": False, "b_score": None, "vix": None, "had_high": None,
+                "conditions": conds, "hist_max": hist_max}
+
+    def test_first_variant_matches_official_rule(self):
+        # 現行規則與回測的變體 0 必須一致，否則比較沒有意義
+        S = bt.apply_publication_lag(make("crisis"))
+        d = dates(S)
+        rows, its = bt.run_episode_detailed(S, CFG, d[200], d[399])
+        official = [r["turning_point"] == "met" for r in rows]
+        name, pre, req, need, persist = bt.TP_VARIANTS[0]
+        self.assertEqual(bt.variant_flags(its, pre, req, need, persist), official)
+
+    def test_each_rule(self):
+        T, F, N = True, False, None
+        its = [
+            self.it(70, [T, T, T, F]),   # 現行成立；B 前提 80 不成立
+            self.it(85, [T, F, T, T]),   # 現行成立；沒有壓力區塊回落
+            self.it(85, [T, T, T, T]),   # 全部成立
+            self.it(50, [T, T, T, T]),   # 前提不成立（近期 B 沒到 60）
+            self.it(85, [T, T, N, N]),   # 只有 2 項成立
+            self.it(None, [T, T, T, T]), # 沒有歷史資料
+        ]
+        f = lambda *a: bt.variant_flags(its, *a)
+        self.assertEqual(f(60, False, 3, 1), [True, True, True, False, False, False])
+        self.assertEqual(f(80, False, 3, 1), [False, True, True, False, False, False])
+        self.assertEqual(f(60, True, 3, 1), [True, False, True, False, False, False])
+        self.assertEqual(f(60, False, 4, 1), [False, False, True, False, False, False])
+
+    def test_persistence_requires_consecutive_days(self):
+        T, F = True, False
+        ok = self.it(90, [T, T, T, T])
+        bad = self.it(90, [T, F, F, F])
+        its = [ok, ok, bad, ok, ok, ok]
+        self.assertEqual(bt.variant_flags(its, 60, False, 3, 3), [False, False, False, False, False, True])
+
+    def test_segments(self):
+        self.assertEqual(bt.segments(["a", "b", "c", "d", "e"], [True, True, False, True, False]),
+                         [("a", "b"), ("d", "d")])
+        self.assertEqual(bt.segments(["a", "b"], [False, False]), [])
+        self.assertEqual(bt.segments(["a", "b"], [False, True]), [("b", "b")])
+
+    def test_variant_summary_counts_segments_before_trough(self):
+        T = True
+        its = [self.it(90, [T, T, T, T]) for _ in range(3)] + [self.it(90, [T, False, False, False])] + \
+              [self.it(90, [T, T, T, T]) for _ in range(2)]
+        ds = ["2020-01-01", "2020-01-02", "2020-01-03", "2020-01-04", "2020-01-05", "2020-01-06"]
+        res = bt.turning_variants(its, ds, "2020-01-04")
+        v0 = res[0]
+        self.assertEqual(v0["days"], 5)
+        self.assertEqual(v0["segments"], 2)
+        self.assertEqual(v0["segments_before_trough"], 1)   # 第一段在低點之前開始
+        self.assertEqual(v0["after_trough"], "2020-01-05")
+        self.assertEqual(v0["after_gap"], 1)
+
+    def test_no_trough_counts_all_segments(self):
+        T = True
+        its = [self.it(90, [T, T, T, T]), self.it(90, [T, False, False, False]), self.it(90, [T, T, T, T])]
+        res = bt.turning_variants(its, ["a", "b", "c"], None)
+        self.assertEqual(res[0]["segments_before_trough"], 2)
+        self.assertIsNone(res[0]["after_trough"])
+
+    def test_report_lists_variants_and_after_trough(self):
+        S = bt.apply_publication_lag(make("crisis"))
+        d = dates(S)
+        rows, its = bt.run_episode_detailed(S, CFG, d[200], d[399])
+        ep = {"id": "x", "name": "模擬危機", "peak": d[200], "trough": d[340], "events": {}}
+        res = [bt.summarize(rows, ep, S["spx"], its)]
+        self.assertEqual(len(res[0]["tp_variants"]), len(bt.TP_VARIANTS))
+        text = bt.render_report(res, "測試", bt.sensitivity({"x": its}))
+        for h in ("轉折確認的變體測試", "低點之後第一次成立", "低點之前開始的段數"):
             self.assertIn(h, text)
         self.assertNotIn("nan", text.lower())
 
