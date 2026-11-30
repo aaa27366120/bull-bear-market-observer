@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-27T23:23:54Z",
+  "generated_at": "2026-11-30T15:08:35Z",
   "data_dates": {
     "spx": "2026-11-27",
-    "twii": "2026-11-26",
+    "twii": "2026-11-30",
     "gold": "2026-11-27",
     "hy_oas": "2026-11-26",
-    "vix": "2026-11-26",
-    "vix3m": "2026-11-25",
+    "vix": "2026-11-27",
+    "vix3m": "2026-11-27",
     "dff": "2026-11-26",
     "dollar": "2026-11-20",
     "t10y3m": "2026-11-27",
@@ -19,14 +19,14 @@
   },
   "regime": {
     "status": "ok",
-    "score": -6.8,
+    "score": 0.6,
     "state": "盤整",
     "light": {
       "color": "yellow",
       "label": "中性"
     },
     "capped_by_drawdown": false,
-    "completeness": 1.0,
+    "completeness": 0.9,
     "dimensions": [
       {
         "id": "equity_trend",
@@ -71,12 +71,12 @@
         "name": "流動性與政策",
         "weight": 0.25,
         "included": true,
-        "score": 35.9,
+        "score": 43.8,
         "light": {
-          "color": "orange",
-          "label": "偏弱"
+          "color": "yellow",
+          "label": "中性"
         },
-        "completeness": 1.0,
+        "completeness": 0.7,
         "indicators": [
           {
             "id": "fed_balance_sheet_13w",
@@ -97,10 +97,7 @@
           {
             "id": "broad_dollar_3m",
             "name": "廣義美元指數 3 個月變化",
-            "light": {
-              "color": "red",
-              "label": "疲弱"
-            }
+            "light": null
           }
         ]
       },
@@ -147,10 +144,10 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 38.6,
+        "score": 50.1,
         "light": {
-          "color": "orange",
-          "label": "偏弱"
+          "color": "yellow",
+          "label": "中性"
         },
         "completeness": 1.0,
         "indicators": [
@@ -158,8 +155,8 @@
             "id": "vix_term_structure",
             "name": "VIX / VIX3M",
             "light": {
-              "color": "red",
-              "label": "疲弱"
+              "color": "orange",
+              "label": "偏弱"
             }
           },
           {
@@ -176,7 +173,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 31.1,
+    "score": 28.4,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
