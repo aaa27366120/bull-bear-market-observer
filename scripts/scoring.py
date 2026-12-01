@@ -254,13 +254,16 @@ def turning_point_flag(
     had_high_stress: Optional[bool],
     conditions: list[Optional[bool]],
 ) -> dict[str, Any]:
-    """轉折確認。
+    """復原確認（內部名稱 turning_point）。
 
-    前提：過去 60 個交易日內 B 分數曾達門檻，否則 not_evaluated。
+    前提：近 60 個交易日內 B 分數曾達門檻，否則 not_evaluated。
     4 項條件（True/False/None=未知）至少 3 項成立才是 met；
     有效（非 None）項目少於 3 項時回報 insufficient。
+    設定 require_stress_block_drop 為真時，條件 2（壓力區塊回落）必須成立：
+    為 False 回報 not_met，為 None（無法判斷）回報 insufficient。
     """
-    required = cfg["flags"]["turning_point"]["required_conditions"]
+    tp = cfg["flags"]["turning_point"]
+    required = tp["required_conditions"]
     if had_high_stress is None:
         return {"state": "insufficient"}
     if not had_high_stress:
@@ -269,6 +272,11 @@ def turning_point_flag(
     if len(known) < required:
         return {"state": "insufficient", "met_count": sum(known)}
     met = sum(1 for c in known if c)
+    if tp.get("require_stress_block_drop", False):
+        if conditions[1] is None:
+            return {"state": "insufficient", "met_count": met}
+        if conditions[1] is False:
+            return {"state": "not_met", "met_count": met}
     return {"state": "met" if met >= required else "not_met", "met_count": met}
 
 
