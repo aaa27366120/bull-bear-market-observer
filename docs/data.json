@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T23:32:24Z",
+  "generated_at": "2026-12-02T00:08:46Z",
   "data_dates": {
-    "spx": "2026-11-30",
-    "twii": "2026-11-27",
-    "gold": "2026-11-30",
-    "hy_oas": "2026-11-27",
-    "vix": "2026-11-27",
-    "vix3m": "2026-11-27",
-    "dff": "2026-11-27",
+    "spx": "2026-12-01",
+    "twii": "2026-11-30",
+    "gold": "2026-12-01",
+    "hy_oas": "2026-11-30",
+    "vix": "2026-11-30",
+    "vix3m": "2026-11-30",
+    "dff": "2026-11-30",
     "dollar": "2026-11-27",
     "t10y3m": "2026-11-30",
     "nfci": "2026-11-20",
@@ -19,7 +19,7 @@
   },
   "regime": {
     "status": "ok",
-    "score": -1.2,
+    "score": 1.9,
     "state": "盤整",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 34.3,
+        "score": 36.0,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -71,7 +71,7 @@
         "name": "流動性與政策",
         "weight": 0.25,
         "included": true,
-        "score": 37.0,
+        "score": 36.9,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -147,7 +147,7 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 51.9,
+        "score": 58.5,
         "light": {
           "color": "yellow",
           "label": "中性"
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 27.7,
+    "score": 25.5,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
@@ -228,8 +228,8 @@
         "included": true,
         "score": null,
         "light": {
-          "color": "yellow",
-          "label": "中度壓力"
+          "color": "yellow_green",
+          "label": "壓力偏低"
         },
         "completeness": 1.0,
         "indicators": [
@@ -237,8 +237,8 @@
             "id": "vix",
             "name": "VIX",
             "light": {
-              "color": "yellow",
-              "label": "中度壓力"
+              "color": "yellow_green",
+              "label": "壓力偏低"
             }
           }
         ]
