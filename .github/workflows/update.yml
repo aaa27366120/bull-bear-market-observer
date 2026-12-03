@@ -46,5 +46,7 @@ jobs:
             echo "data.json 沒有變動"
           else
             git commit -m "data: update $(date -u +%Y-%m-%d)"
+            # 排程執行期間若有人推送過新的提交，先併入再推送，避免被拒絕
+            git pull --rebase origin main
             git push
           fi
