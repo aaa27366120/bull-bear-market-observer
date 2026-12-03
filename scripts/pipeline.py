@@ -21,7 +21,8 @@ import scoring
 # 各序列的更新頻率，用於判斷資料是否過舊（對應 config 的 freshness_days）
 FREQ = {
     "spx": "daily", "twii": "daily", "gold": "daily", "hy_oas": "daily", "vix": "daily",
-    "vix3m": "daily", "dff": "daily", "dollar": "daily", "t10y3m": "daily",
+    "vix3m": "daily", "dff": "daily", "t10y3m": "daily",
+    "dollar": "weekly",  # Fed H.10 約每週更新一次，週五排程看到的最新一筆常是 7 天前
     "nfci": "weekly", "stlfsi4": "weekly", "walcl": "weekly", "icsa": "weekly",
     "sahm": "monthly",
 }
