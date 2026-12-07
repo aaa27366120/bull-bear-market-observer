@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T23:25:56Z",
+  "generated_at": "2026-12-07T23:29:52Z",
   "data_dates": {
-    "spx": "2026-12-04",
-    "twii": "2026-12-03",
-    "gold": "2026-12-04",
-    "hy_oas": "2026-12-03",
-    "vix": "2026-12-03",
-    "vix3m": "2026-12-03",
-    "dff": "2026-12-03",
-    "t10y3m": "2026-12-04",
-    "dollar": "2026-11-27",
+    "spx": "2026-12-07",
+    "twii": "2026-12-04",
+    "gold": "2026-12-07",
+    "hy_oas": "2026-12-04",
+    "vix": "2026-12-04",
+    "vix3m": "2026-12-04",
+    "dff": "2026-12-04",
+    "t10y3m": "2026-12-07",
+    "dollar": "2026-12-04",
     "nfci": "2026-11-27",
     "stlfsi4": "2026-11-27",
     "walcl": "2026-12-02",
@@ -19,7 +19,7 @@
   },
   "regime": {
     "status": "ok",
-    "score": 4.6,
+    "score": -5.4,
     "state": "盤整",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 36.3,
+        "score": 30.0,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -52,8 +52,8 @@
             "id": "spx_200dma_slope",
             "name": "S&P 500 的 200 日均線 20 日斜率",
             "light": {
-              "color": "yellow_green",
-              "label": "偏強"
+              "color": "yellow",
+              "label": "中性"
             }
           },
           {
@@ -71,7 +71,7 @@
         "name": "流動性與政策",
         "weight": 0.25,
         "included": true,
-        "score": 36.8,
+        "score": 32.4,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -98,8 +98,8 @@
             "id": "broad_dollar_3m",
             "name": "廣義美元指數 3 個月變化",
             "light": {
-              "color": "orange",
-              "label": "偏弱"
+              "color": "red",
+              "label": "疲弱"
             }
           }
         ]
@@ -109,7 +109,7 @@
         "name": "景氣",
         "weight": 0.25,
         "included": true,
-        "score": 83.4,
+        "score": 83.0,
         "light": {
           "color": "green",
           "label": "強勢"
@@ -147,10 +147,10 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 63.6,
+        "score": 52.9,
         "light": {
-          "color": "yellow_green",
-          "label": "偏強"
+          "color": "yellow",
+          "label": "中性"
         },
         "completeness": 1.0,
         "indicators": [
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 21.2,
+    "score": 24.9,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
@@ -190,8 +190,8 @@
         "included": true,
         "score": null,
         "light": {
-          "color": "green",
-          "label": "低壓力"
+          "color": "yellow_green",
+          "label": "壓力偏低"
         },
         "completeness": 1.0,
         "indicators": [
