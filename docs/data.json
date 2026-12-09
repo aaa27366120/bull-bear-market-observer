@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T23:29:52Z",
+  "generated_at": "2026-12-09T06:59:20Z",
   "data_dates": {
-    "spx": "2026-12-07",
-    "twii": "2026-12-04",
-    "gold": "2026-12-07",
-    "hy_oas": "2026-12-04",
-    "vix": "2026-12-04",
-    "vix3m": "2026-12-04",
-    "dff": "2026-12-04",
-    "t10y3m": "2026-12-07",
+    "spx": "2026-12-08",
+    "twii": "2026-12-09",
+    "gold": "2026-12-08",
+    "hy_oas": "2026-12-07",
+    "vix": "2026-12-07",
+    "vix3m": "2026-12-07",
+    "dff": "2026-12-07",
+    "t10y3m": "2026-12-08",
     "dollar": "2026-12-04",
     "nfci": "2026-11-27",
     "stlfsi4": "2026-11-27",
@@ -19,7 +19,7 @@
   },
   "regime": {
     "status": "ok",
-    "score": -5.4,
+    "score": -5.1,
     "state": "盤整",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 30.0,
+        "score": 31.0,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -147,7 +147,7 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 52.9,
+        "score": 51.8,
         "light": {
           "color": "yellow",
           "label": "中性"
@@ -158,8 +158,8 @@
             "id": "vix_term_structure",
             "name": "VIX / VIX3M",
             "light": {
-              "color": "yellow",
-              "label": "中性"
+              "color": "orange",
+              "label": "偏弱"
             }
           },
           {
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 24.9,
+    "score": 26.9,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
