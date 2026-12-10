@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T06:59:20Z",
+  "generated_at": "2026-12-10T10:40:11Z",
   "data_dates": {
-    "spx": "2026-12-08",
-    "twii": "2026-12-09",
-    "gold": "2026-12-08",
-    "hy_oas": "2026-12-07",
-    "vix": "2026-12-07",
-    "vix3m": "2026-12-07",
-    "dff": "2026-12-07",
-    "t10y3m": "2026-12-08",
+    "spx": "2026-12-09",
+    "twii": "2026-12-10",
+    "gold": "2026-12-09",
+    "hy_oas": "2026-12-08",
+    "vix": "2026-12-08",
+    "vix3m": "2026-12-08",
+    "dff": "2026-12-08",
+    "t10y3m": "2026-12-09",
     "dollar": "2026-12-04",
-    "nfci": "2026-11-27",
-    "stlfsi4": "2026-11-27",
+    "nfci": "2026-12-04",
+    "stlfsi4": "2026-12-04",
     "walcl": "2026-12-02",
     "icsa": "2026-11-28",
     "sahm": "2026-11-01"
   },
   "regime": {
     "status": "ok",
-    "score": -5.1,
+    "score": -4.7,
     "state": "盤整",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 31.0,
+        "score": 30.9,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -109,7 +109,7 @@
         "name": "景氣",
         "weight": 0.25,
         "included": true,
-        "score": 83.0,
+        "score": 82.0,
         "light": {
           "color": "green",
           "label": "強勢"
@@ -147,7 +147,7 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 51.8,
+        "score": 55.0,
         "light": {
           "color": "yellow",
           "label": "中性"
@@ -158,8 +158,8 @@
             "id": "vix_term_structure",
             "name": "VIX / VIX3M",
             "light": {
-              "color": "orange",
-              "label": "偏弱"
+              "color": "yellow",
+              "label": "中性"
             }
           },
           {
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 26.9,
+    "score": 22.6,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
@@ -190,8 +190,8 @@
         "included": true,
         "score": null,
         "light": {
-          "color": "yellow_green",
-          "label": "壓力偏低"
+          "color": "green",
+          "label": "低壓力"
         },
         "completeness": 1.0,
         "indicators": [
