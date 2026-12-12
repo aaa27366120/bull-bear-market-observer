@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T11:43:11Z",
+  "generated_at": "2026-12-12T11:56:24Z",
   "data_dates": {
-    "spx": "2026-12-10",
+    "spx": "2026-12-11",
     "twii": "2026-12-11",
-    "gold": "2026-12-10",
-    "hy_oas": "2026-12-09",
-    "vix": "2026-12-09",
-    "vix3m": "2026-12-09",
-    "dff": "2026-12-09",
-    "t10y3m": "2026-12-10",
+    "gold": "2026-12-11",
+    "hy_oas": "2026-12-10",
+    "vix": "2026-12-10",
+    "vix3m": "2026-12-10",
+    "dff": "2026-12-10",
+    "t10y3m": "2026-12-11",
     "dollar": "2026-12-04",
     "nfci": "2026-12-04",
     "stlfsi4": "2026-12-04",
@@ -19,7 +19,7 @@
   },
   "regime": {
     "status": "ok",
-    "score": -10.5,
+    "score": -15.4,
     "state": "偏空",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 24.3,
+        "score": 24.8,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -71,7 +71,7 @@
         "name": "流動性與政策",
         "weight": 0.25,
         "included": true,
-        "score": 32.7,
+        "score": 29.2,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -109,7 +109,7 @@
         "name": "景氣",
         "weight": 0.25,
         "included": true,
-        "score": 82.7,
+        "score": 82.0,
         "light": {
           "color": "green",
           "label": "強勢"
@@ -147,10 +147,10 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 49.5,
+        "score": 38.8,
         "light": {
-          "color": "yellow",
-          "label": "中性"
+          "color": "orange",
+          "label": "偏弱"
         },
         "completeness": 1.0,
         "indicators": [
@@ -158,8 +158,8 @@
             "id": "vix_term_structure",
             "name": "VIX / VIX3M",
             "light": {
-              "color": "yellow",
-              "label": "中性"
+              "color": "orange",
+              "label": "偏弱"
             }
           },
           {
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 21.9,
+    "score": 27.6,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
@@ -228,8 +228,8 @@
         "included": true,
         "score": null,
         "light": {
-          "color": "yellow_green",
-          "label": "壓力偏低"
+          "color": "yellow",
+          "label": "中度壓力"
         },
         "completeness": 1.0,
         "indicators": [
@@ -237,8 +237,8 @@
             "id": "vix",
             "name": "VIX",
             "light": {
-              "color": "yellow_green",
-              "label": "壓力偏低"
+              "color": "yellow",
+              "label": "中度壓力"
             }
           }
         ]
