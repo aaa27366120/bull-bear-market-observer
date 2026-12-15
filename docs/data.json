@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T11:56:24Z",
+  "generated_at": "2026-12-15T16:10:24Z",
   "data_dates": {
-    "spx": "2026-12-11",
-    "twii": "2026-12-11",
-    "gold": "2026-12-11",
-    "hy_oas": "2026-12-10",
-    "vix": "2026-12-10",
-    "vix3m": "2026-12-10",
-    "dff": "2026-12-10",
-    "t10y3m": "2026-12-11",
-    "dollar": "2026-12-04",
+    "spx": "2026-12-14",
+    "twii": "2026-12-14",
+    "gold": "2026-12-14",
+    "hy_oas": "2026-12-11",
+    "vix": "2026-12-14",
+    "vix3m": "2026-12-14",
+    "dff": "2026-12-11",
+    "t10y3m": "2026-12-14",
+    "dollar": "2026-12-11",
     "nfci": "2026-12-04",
     "stlfsi4": "2026-12-04",
     "walcl": "2026-12-09",
@@ -19,7 +19,7 @@
   },
   "regime": {
     "status": "ok",
-    "score": -15.4,
+    "score": -17.5,
     "state": "偏空",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 24.8,
+        "score": 22.2,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -71,7 +71,7 @@
         "name": "流動性與政策",
         "weight": 0.25,
         "included": true,
-        "score": 29.2,
+        "score": 27.7,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -109,7 +109,7 @@
         "name": "景氣",
         "weight": 0.25,
         "included": true,
-        "score": 82.0,
+        "score": 81.3,
         "light": {
           "color": "green",
           "label": "強勢"
@@ -120,8 +120,8 @@
             "id": "yield_curve_10y3m",
             "name": "10 年減 3 個月殖利率",
             "light": {
-              "color": "yellow_green",
-              "label": "偏強"
+              "color": "yellow",
+              "label": "中性"
             }
           },
           {
@@ -147,10 +147,10 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 38.8,
+        "score": 41.5,
         "light": {
-          "color": "orange",
-          "label": "偏弱"
+          "color": "yellow",
+          "label": "中性"
         },
         "completeness": 1.0,
         "indicators": [
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 27.6,
+    "score": 26.5,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
