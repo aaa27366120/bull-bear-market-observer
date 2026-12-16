@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T16:10:24Z",
+  "generated_at": "2026-12-16T09:56:37Z",
   "data_dates": {
     "spx": "2026-12-14",
-    "twii": "2026-12-14",
-    "gold": "2026-12-14",
-    "hy_oas": "2026-12-11",
+    "twii": "2026-12-16",
+    "gold": "2026-12-15",
+    "hy_oas": "2026-12-14",
     "vix": "2026-12-14",
     "vix3m": "2026-12-14",
-    "dff": "2026-12-11",
-    "t10y3m": "2026-12-14",
+    "dff": "2026-12-14",
+    "t10y3m": "2026-12-15",
     "dollar": "2026-12-11",
     "nfci": "2026-12-04",
     "stlfsi4": "2026-12-04",
@@ -19,7 +19,7 @@
   },
   "regime": {
     "status": "ok",
-    "score": -17.5,
+    "score": -17.7,
     "state": "偏空",
     "light": {
       "color": "yellow",
@@ -109,7 +109,7 @@
         "name": "景氣",
         "weight": 0.25,
         "included": true,
-        "score": 81.3,
+        "score": 80.9,
         "light": {
           "color": "green",
           "label": "強勢"
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 26.5,
+    "score": 26.8,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
@@ -199,8 +199,8 @@
             "id": "hy_oas",
             "name": "高收益債利差（HY OAS）",
             "light": {
-              "color": "green",
-              "label": "低壓力"
+              "color": "yellow_green",
+              "label": "壓力偏低"
             }
           },
           {
