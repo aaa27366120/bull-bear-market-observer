@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T01:39:49Z",
+  "generated_at": "2026-12-19T01:31:08Z",
   "data_dates": {
-    "spx": "2026-12-17",
-    "twii": "2026-12-16",
-    "gold": "2026-12-17",
-    "hy_oas": "2026-12-16",
-    "vix": "2026-12-16",
-    "vix3m": "2026-12-16",
-    "dff": "2026-12-16",
-    "t10y3m": "2026-12-17",
+    "spx": "2026-12-18",
+    "twii": "2026-12-17",
+    "gold": "2026-12-18",
+    "hy_oas": "2026-12-17",
+    "vix": "2026-12-17",
+    "vix3m": "2026-12-17",
+    "dff": "2026-12-17",
+    "t10y3m": "2026-12-18",
     "dollar": "2026-12-11",
     "nfci": "2026-12-11",
     "stlfsi4": "2026-12-11",
@@ -19,7 +19,7 @@
   },
   "regime": {
     "status": "ok",
-    "score": -9.1,
+    "score": -2.2,
     "state": "盤整",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 28.4,
+        "score": 31.5,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -44,8 +44,8 @@
             "id": "spx_vs_200dma",
             "name": "S&P 500 相對 200 日均線乖離",
             "light": {
-              "color": "orange",
-              "label": "偏弱"
+              "color": "yellow",
+              "label": "中性"
             }
           },
           {
@@ -71,7 +71,7 @@
         "name": "流動性與政策",
         "weight": 0.25,
         "included": true,
-        "score": 27.8,
+        "score": 31.3,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -109,7 +109,7 @@
         "name": "景氣",
         "weight": 0.25,
         "included": true,
-        "score": 83.8,
+        "score": 83.5,
         "light": {
           "color": "green",
           "label": "強勢"
@@ -147,10 +147,10 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 50.7,
+        "score": 61.2,
         "light": {
-          "color": "yellow",
-          "label": "中性"
+          "color": "yellow_green",
+          "label": "偏強"
         },
         "completeness": 1.0,
         "indicators": [
@@ -158,8 +158,8 @@
             "id": "vix_term_structure",
             "name": "VIX / VIX3M",
             "light": {
-              "color": "orange",
-              "label": "偏弱"
+              "color": "yellow",
+              "label": "中性"
             }
           },
           {
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 28.1,
+    "score": 23.8,
     "light": {
       "color": "yellow_green",
       "label": "壓力偏低"
@@ -199,8 +199,8 @@
             "id": "hy_oas",
             "name": "高收益債利差（HY OAS）",
             "light": {
-              "color": "yellow_green",
-              "label": "壓力偏低"
+              "color": "green",
+              "label": "低壓力"
             }
           },
           {
@@ -228,8 +228,8 @@
         "included": true,
         "score": null,
         "light": {
-          "color": "yellow",
-          "label": "中度壓力"
+          "color": "yellow_green",
+          "label": "壓力偏低"
         },
         "completeness": 1.0,
         "indicators": [
@@ -237,8 +237,8 @@
             "id": "vix",
             "name": "VIX",
             "light": {
-              "color": "yellow",
-              "label": "中度壓力"
+              "color": "yellow_green",
+              "label": "壓力偏低"
             }
           }
         ]
