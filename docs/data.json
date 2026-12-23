@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T03:27:46Z",
+  "generated_at": "2026-12-23T02:45:54Z",
   "data_dates": {
-    "spx": "2026-12-21",
+    "spx": "2026-12-22",
     "twii": "2026-12-21",
-    "gold": "2026-12-21",
-    "hy_oas": "2026-12-18",
-    "vix": "2026-12-18",
-    "vix3m": "2026-12-18",
-    "dff": "2026-12-18",
-    "t10y3m": "2026-12-21",
+    "gold": "2026-12-22",
+    "hy_oas": "2026-12-21",
+    "vix": "2026-12-21",
+    "vix3m": "2026-12-21",
+    "dff": "2026-12-21",
+    "t10y3m": "2026-12-22",
     "dollar": "2026-12-18",
     "nfci": "2026-12-11",
     "stlfsi4": "2026-12-11",
@@ -19,7 +19,7 @@
   },
   "regime": {
     "status": "ok",
-    "score": 3.7,
+    "score": 2.8,
     "state": "盤整",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 33.0,
+        "score": 32.0,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -147,7 +147,7 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 73.4,
+        "score": 72.6,
         "light": {
           "color": "yellow_green",
           "label": "偏強"
@@ -176,10 +176,10 @@
   },
   "stress": {
     "status": "ok",
-    "score": 20.1,
+    "score": 19.1,
     "light": {
-      "color": "yellow_green",
-      "label": "壓力偏低"
+      "color": "green",
+      "label": "低壓力"
     },
     "completeness": 1.0,
     "blocks": [
@@ -228,8 +228,8 @@
         "included": true,
         "score": null,
         "light": {
-          "color": "yellow_green",
-          "label": "壓力偏低"
+          "color": "green",
+          "label": "低壓力"
         },
         "completeness": 1.0,
         "indicators": [
@@ -237,8 +237,8 @@
             "id": "vix",
             "name": "VIX",
             "light": {
-              "color": "yellow_green",
-              "label": "壓力偏低"
+              "color": "green",
+              "label": "低壓力"
             }
           }
         ]
