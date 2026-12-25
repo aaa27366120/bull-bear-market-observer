@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T02:53:09Z",
+  "generated_at": "2026-12-25T02:43:46Z",
   "data_dates": {
-    "spx": "2026-12-23",
-    "twii": "2026-12-23",
-    "gold": "2026-12-23",
-    "hy_oas": "2026-12-22",
-    "vix": "2026-12-22",
-    "vix3m": "2026-12-22",
+    "spx": "2026-12-24",
+    "twii": "2026-12-24",
+    "gold": "2026-12-24",
+    "hy_oas": "2026-12-23",
+    "vix": "2026-12-23",
+    "vix3m": "2026-12-23",
     "dff": "2026-12-22",
-    "t10y3m": "2026-12-23",
+    "t10y3m": "2026-12-24",
     "dollar": "2026-12-18",
     "nfci": "2026-12-18",
     "stlfsi4": "2026-12-18",
     "walcl": "2026-12-16",
-    "icsa": "2026-12-12",
+    "icsa": "2026-12-19",
     "sahm": "2026-11-01"
   },
   "regime": {
     "status": "ok",
-    "score": 4.4,
+    "score": 8.3,
     "state": "盤整",
     "light": {
       "color": "yellow",
@@ -33,7 +33,7 @@
         "name": "股市趨勢",
         "weight": 0.35,
         "included": true,
-        "score": 33.9,
+        "score": 35.5,
         "light": {
           "color": "orange",
           "label": "偏弱"
@@ -109,7 +109,7 @@
         "name": "景氣",
         "weight": 0.25,
         "included": true,
-        "score": 83.6,
+        "score": 84.1,
         "light": {
           "color": "green",
           "label": "強勢"
@@ -147,10 +147,10 @@
         "name": "避險情緒",
         "weight": 0.15,
         "included": true,
-        "score": 73.8,
+        "score": 82.3,
         "light": {
-          "color": "yellow_green",
-          "label": "偏強"
+          "color": "green",
+          "label": "強勢"
         },
         "completeness": 1.0,
         "indicators": [
@@ -158,16 +158,16 @@
             "id": "vix_term_structure",
             "name": "VIX / VIX3M",
             "light": {
-              "color": "yellow_green",
-              "label": "偏強"
+              "color": "green",
+              "label": "強勢"
             }
           },
           {
             "id": "spx_drawdown_52w",
             "name": "S&P 500 距 52 週高點回檔幅度",
             "light": {
-              "color": "yellow_green",
-              "label": "偏強"
+              "color": "green",
+              "label": "強勢"
             }
           }
         ]
@@ -176,7 +176,7 @@
   },
   "stress": {
     "status": "ok",
-    "score": 19.3,
+    "score": 17.2,
     "light": {
       "color": "green",
       "label": "低壓力"
@@ -228,8 +228,8 @@
         "included": true,
         "score": null,
         "light": {
-          "color": "yellow_green",
-          "label": "壓力偏低"
+          "color": "green",
+          "label": "低壓力"
         },
         "completeness": 1.0,
         "indicators": [
@@ -237,8 +237,8 @@
             "id": "vix",
             "name": "VIX",
             "light": {
-              "color": "yellow_green",
-              "label": "壓力偏低"
+              "color": "green",
+              "label": "低壓力"
             }
           }
         ]
